@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>後期世界史 一問一答（ノート完全一致）</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+h1, h2 {
+  text-align: center;
+}
+.card {
+  background: #fff;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+.question {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.answer {
+  display: none;
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  font-size: 14px;
+}
+.count {
+  text-align: center;
+  color: #555;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>後期世界史 一問一答（ノート完全一致）</h1>
+<div class="count" id="count"></div>
+
+<div class="card">
+  <h2>ランダム出題</h2>
+  <div class="question" id="question">スタートを押してください</div>
+  <div class="answer" id="answer"></div>
+  <button onclick="showAnswer()">答えを見る</button>
+  <button onclick="nextQuestion()">次の問題</button>
+</div>
+
+<script>
+const quiz = [
+{q:"1929年に起こった世界恐慌のきっかけは何か",a:"ニューヨーク株式市場の大暴落"},
+{q:"世界恐慌はどの国から始まったか",a:"アメリカ"},
+{q:"世界恐慌が世界に広がった理由は何か",a:"アメリカ経済への依存が大きかったから"},
+{q:"世界恐慌後、各国がとった経済政策は何か",a:"保護貿易"},
+{q:"保護貿易とは何か",a:"関税を高くして外国製品を排除する政策"},
+{q:"世界恐慌によって国際協調はどうなったか",a:"崩れた"},
+{q:"ニューディール政策を行った大統領は誰か",a:"フランクリン＝ルーズベルト"},
+{q:"ニューディール政策の目的は何か",a:"世界恐慌からの回復"},
+{q:"ニューディール政策で行われた政策の例は何か",a:"公共事業"},
+{q:"公共事業は何のために行われたか",a:"失業者を減らすため"},
+{q:"アメリカの外交姿勢は何か",a:"孤立主義"},
+{q:"イギリスが1931年に離脱した制度は何か",a:"金本位制"},
+{q:"イギリスが形成した経済圏は何か",a:"スターリング＝ブロック"},
+{q:"フランスが重視した経済政策は何か",a:"植民地経済"},
+{q:"ブロック経済の問題点は何か",a:"国際貿易が縮小した"},
+{q:"世界恐慌後に台頭した政治体制は何か",a:"ファシズム"},
+{q:"ファシズムの特徴は何か",a:"独裁政治"},
+{q:"ファシズム体制が否定したものは何か",a:"民主主義"},
+{q:"ファシズム体制が強調したものは何か",a:"国家"},
+{q:"ドイツでファシズム政権を率いた人物は誰か",a:"ヒトラー"},
+{q:"ドイツのファシズム政党は何か",a:"ナチス"},
+{q:"ナチスが行った差別的政策は何か",a:"反ユダヤ主義"},
+{q:"ドイツが再軍備を進めた理由は何か",a:"ヴェルサイユ体制を打破するため"},
+{q:"イタリアでファシズム政権を樹立した人物は誰か",a:"ムッソリーニ"},
+{q:"イタリアが侵略したアフリカの国はどこか",a:"エチオピア"},
+{q:"ソ連の指導者は誰か",a:"スターリン"},
+{q:"スターリンが行った経済政策は何か",a:"五カ年計画"},
+{q:"五カ年計画の目的は何か",a:"工業化"},
+{q:"ソ連の経済体制は何か",a:"計画経済"},
+{q:"農業で行われた政策は何か",a:"集団化"},
+{q:"第二次世界大戦が始まった年はいつか",a:"1939年"},
+{q:"第二次世界大戦のきっかけは何か",a:"ポーランド侵攻"},
+{q:"第二次世界大戦で結ばれた同盟は何か",a:"日独伊三国同盟"},
+{q:"第二次世界大戦はどのような戦争だったか",a:"総力戦"},
+{q:"戦後に設立された国際機構は何か",a:"国際連合"},
+{q:"戦後に起こった対立は何か",a:"冷戦"},
+{q:"冷戦とはどのような対立か",a:"資本主義と社会主義の対立"},
+{q:"冷戦下で世界はどう分かれたか",a:"東西"},
+{q:"ニューディール政策の特徴は何か",a:"国家が経済に介入"},
+{q:"世界恐慌で社会不安はどうなったか",a:"高まった"},
+{q:"ファシズム体制で国民はどう扱われたか",a:"国家に従わせた"},
+{q:"ナチスが支持を集めた理由は何か",a:"失業対策を行ったから"},
+{q:"ソ連で重視された産業は何か",a:"重工業"},
+{q:"総力戦とは何か",a:"国民全体を動員する戦争"},
+{q:"冷戦では直接戦争はどうだったか",a:"避けられた"}
+];
+
+document.getElementById("count").textContent =
+  `全${quiz.length}問からランダム出題`;
+
+let current;
+
+function nextQuestion(){
+  current = quiz[Math.floor(Math.random()*quiz.length)];
+  document.getElementById("question").textContent = current.q;
+  document.getElementById("answer").style.display = "none";
+  document.getElementById("answer").textContent = current.a;
+}
+
+function showAnswer(){
+  document.getElementById("answer").style.display = "block";
+}
+</script>
+
+</body>
+</html>
